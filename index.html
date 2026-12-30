@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Magic Wish Land</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#35208c,#7b2ff7 45%,#ff6fb5);color:#fff;font:18px/1.5 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;text-align:center}
+body.b{background:linear-gradient(#006d77,#00b4a0 45%,#ffb703)}
+main{max-width:460px;margin:auto;padding:20px 16px 100px}h1,h2{line-height:1.2;text-shadow:0 3px 0 #0004}
+button,input,.btn{font:inherit;font-weight:700;border:0;border-radius:18px;padding:12px 16px;margin:5px;background:#fff;color:#2d1263;text-decoration:none;display:inline-block;cursor:pointer}
+input{width:100%;margin:6px 0}button.on{background:#ffd60a;outline:3px solid #fff}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#24104fe6}nav button{flex:1;max-width:220px}
+.big{font-size:8rem;background:none;padding:0}
+.shake{animation:sh .9s}@keyframes sh{20%,60%{transform:rotate(-15deg)}40%,80%{transform:rotate(15deg)}}
+.pop{animation:po .9s}@keyframes po{from{transform:translateY(90px) scale(.1)}70%{transform:scale(1.15)}}
+.bob{animation:bo 1.6s infinite alternate}@keyframes bo{to{transform:translateY(-10px)}}
+.fl{animation:bo .3s infinite alternate}.cake{width:100%;max-width:320px;overflow:visible}.half{transition:transform .8s}
+.cut .l{transform:translateX(-24px) rotate(-5deg)}.cut .r{transform:translateX(24px) rotate(5deg)}
+.card{border:8px dashed #fff;border-radius:28px;padding:22px}
+.bal{width:66px;height:82px;border-radius:50%;margin:8px 8px 30px;position:relative;font-size:2rem;padding:0}
+.fly{animation:fy 3s ease-in forwards}@keyframes fy{to{transform:translateY(-700px) scale(.3);opacity:0}}
+#qr{background:#fff;padding:12px;width:fit-content;margin:10px auto}#qr:empty{display:none}
+.bal{margin-bottom:66px;transform-origin:50% 160%;animation:sw 2.4s ease-in-out infinite alternate}.bal:nth-of-type(even){animation-delay:-1.2s}
+.bal::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:52px;background:#fff}@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.bal.fly{animation:fy 3s ease-in forwards}
+.deco{display:flex;justify-content:space-between;font-size:2rem}.deco span{display:inline-block}
+.wel{color:#ffd60a;font-size:2.4rem;margin:8px 0}.sign{position:relative;margin:-14px auto 12px;padding:16px;background:#fff8d6;color:#2d1263;border:5px solid #ffd60a;border-radius:22px;font-weight:700}
+.sign::before,.sign::after{content:"";position:absolute;top:-16px;width:26px;height:26px;border-radius:50%;background:#ffd60a;left:28%}.sign::after{left:auto;right:28%}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0006;transition:opacity .6s}body.live::before{opacity:0}
+.card{border:0;padding:12px;background:repeating-linear-gradient(45deg,var(--c) 0 16px,#ffd60a 16px 32px);box-shadow:0 12px 30px #0006;text-shadow:none}
+.card .paper{background:#fff8e7;color:#2d1263;border-radius:18px;padding:8px 16px 18px;overflow-wrap:anywhere}.card .paper div{font-size:inherit}.card h3{color:var(--c);font-size:1.6rem;margin:8px}
+.flags{display:flex;justify-content:space-around}.card .flags i{width:28px;height:32px;background:#ff4d6d;clip-path:polygon(0 0,100% 0,50% 100%)}.flags i:nth-child(3n+2){background:#4cc9f0!important}.flags i:nth-child(3n){background:#80ed99!important}
+.card .paper .medal{font-size:4rem;width:110px;height:110px;line-height:110px;margin:8px auto;border-radius:50%;background:#fff;border:6px dotted var(--c)}
+.card .paper .ribbon{background:var(--c);color:#fff;font-size:1.7rem;font-weight:700;border-radius:8px;padding:6px;transform:rotate(-2deg);text-transform:capitalize}.q{font-size:1.2rem;font-weight:700}.card .paper .st{font-size:2rem}
+.btn.wa{background:#25d366;color:#05351a;font-size:1.2rem}
+body.nf nav{bottom:72px}body.nf main{padding-bottom:180px}
+</style></head><body><main id="app"></main><nav><button id="bk">⬅ Back</button><button id="nx">Continue ➜</button></nav>
+<script>
+const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=[['Sister','🦋','#d6336c','Sisters are sparkles that never fade.','my sparkly sister'],['Brother','🚀','#1864ab','Brothers make every adventure bigger.','my super brother'],['Mother','🌷','#c2255c','Your hug is my favourite place.','the sweetest mom'],['Father','🦁','#8a4b08','You are my hero, today and every day.','my hero dad'],['Friend','🤝','#5f3dc4','Good friends turn days into celebrations.','my awesome friend'],['Uncle','🎸','#0b7285','You bring the fun wherever you go.','my cool uncle'],['Aunt','🌈','#9c36b5','You colour our family with joy.','my lovely aunt'],['Grandma','🧁','#a61e4d','Your stories and love keep us warm.','my dear grandma'],['Grandpa','🪁','#2b6a30','Your wisdom helps us fly high.','my dear grandpa'],['Teacher','📚','#364fc7','You help little dreams grow big.','my kind teacher']];
+const C=[['Choco','#6f3b1f','#d9a066','🍫'],['Strawberry','#ff5c93','#ffd0df','🍓'],['Rainbow','#7048e8','#4cc9f0','⭐'],['Mango','#f59f00','#ffe066','🥭'],['Candy','#e8367c','#96f2d7','🍭']];
+let s={b:0,to:'',from:'',r:4,c:1},step=0,got=false,lit=0,cut=false,wished=false,stars=0,ac;
+const q=new URLSearchParams(location.hash.slice(1));
+if(q.has('f')){got=true;s={b:+q.get('b')?1:0,to:(q.get('t')||'').slice(0,20),from:q.get('f').slice(0,20),r:R[+q.get('r')]?+q.get('r'):4,c:C[+q.get('c')]?+q.get('c'):1}}
+const OWNER='';let me='';try{me=localStorage.getItem('me')||''}catch(e){}if(!got)s.from=me;
+const hello=()=>`<h2>Dear ${esc((got?s.to:me)||'Friend')}, ${greet()}!</h2><p>${OWNER?'I am '+esc(OWNER)+', and I wish':'Magic Wish Land wishes'} you joy, laughter and big dreams! 💖</p>`;
+async function pic(){const[n,e,col,quote]=R[s.r],k=document.createElement('canvas');k.width=1080;k.height=1500;const x=k.getContext('2d'),C2=['#ff4d6d','#ffd60a','#4cc9f0','#80ed99'];
+x.fillStyle=col;x.fillRect(0,0,1080,1500);x.fillStyle='#fff8e7';x.beginPath();x.rect(55,55,970,1390);x.fill();
+for(let i=0;i<12;i++){x.fillStyle=C2[i%4];x.beginPath();x.moveTo(60+i*80,55);x.lineTo(140+i*80,55);x.lineTo(100+i*80,145);x.fill()}
+x.textAlign='center';let y=300;const put=(t,z,c,gap)=>{x.font=`bold ${z}px "Comic Sans MS",sans-serif`;x.fillStyle=c;let line='';for(const w of t.split(' ')){if(line&&x.measureText(line+' '+w).width>860){x.fillText(line,540,y);y+=z*1.3;line=w}else line=line?line+' '+w:w}x.fillText(line,540,y,860);y+=gap};
+put(e,150,col,110);put(greet(),72,col,130);x.fillStyle=col;x.fillRect(110,y-80,860,115);put('Dear '+s.to,70,'#fff',140);put(quote,48,'#2d1263',110);put(HEART[s.r],42,'#5a3d7a',120);put('With all my love,',46,col,75);put(s.from+' 💖',60,col,130);put(s.b?'🎂 🎁 🎈':'🎆 ⭐ 🎉',70,col,0);
+const blob=await new Promise(f=>k.toBlob(f)),file=new File([blob],'my-card.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(()=>{});else{const l=document.createElement('a');l.href=URL.createObjectURL(file);l.download=file.name;l.click()}}
+const greet=()=>s.b?'Happy Birthday':'Happy New Year 2027';
+function snd(){try{ac=ac||new AudioContext();ac.resume();[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+function party(){snd();for(let i=0;i<90;i++){const d=document.createElement('i'),x=(Math.random()-.5)*innerWidth,y=(Math.random()-.6)*innerHeight;d.style.cssText=`position:fixed;left:50%;top:45%;width:9px;height:9px;pointer-events:none;background:hsl(${i*37},95%,62%)`;document.body.append(d);d.animate([{},{transform:`translate(${x}px,${y}px) rotate(500deg)`},{transform:`translate(${x}px,${y+200}px)`,opacity:0}],1700).onfinish=()=>d.remove()}}
+const buddy=`<svg class="pop" width="180" height="180" viewBox="0 0 100 100" role="img" aria-label="Twinkle the star"><g class="bob"><path fill="#ffd60a" stroke="#fff" stroke-width="3" d="M50 4l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 36l31-4z"/><circle cx="41" cy="47" r="4"/><circle cx="59" cy="47" r="4"/><path d="M40 57q10 13 20 0z" fill="#c2255c"/></g></svg>`;
+function cake(){const[,a,b,t]=C[s.c];let art=`<rect x="70" y="80" width="160" height="60" rx="14" fill="${b}"/><rect x="35" y="135" width="230" height="80" rx="18" fill="${b}"/>`;
+for(const[x,y,w]of[[70,80,160],[35,135,230]]){art+=`<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="${a}"/>`;for(let p=x+14;p<x+w;p+=29)art+=`<circle cx="${p}" cy="${y+21}" r="9" fill="${a}"/>`}
+art+=[65,115,185,235].map(x=>`<text class="bob" x="${x}" y="190" font-size="28" text-anchor="middle">${t}</text>`).join('');
+const can=[110,150,190].map((x,i)=>`<g class="cn" role="button" tabindex="0" aria-label="Light candle ${i+1}"><rect x="${x-18}" y="20" width="36" height="62" fill="transparent"/><rect x="${x-4}" y="48" width="8" height="32" fill="#fff"/>${lit>>i&1?`<ellipse class="fl" cx="${x}" cy="36" rx="8" ry="13" fill="#ffb703"/>`:''}</g>`).join('');
+return `<svg class="cake ${cut?'cut':''}" viewBox="0 0 300 230"><clipPath id="L"><rect width="150" height="230"/></clipPath><clipPath id="Rr"><rect x="150" width="150" height="230"/></clipPath><g class="half l"><g clip-path="url(#L)">${art}</g></g><g class="half r"><g clip-path="url(#Rr)">${art}</g></g>${cut?'':can}<g id="knife"></g></svg>`}
+const link=()=>location.href.split('#')[0]+'#'+new URLSearchParams({b:s.b,t:s.to,f:s.from,r:s.r,c:s.c});
+const HEART=['No matter how big we grow, you will always be my sparkle.','We may fight sometimes, but I am always on your team.','You are the first hug I think of when I am happy or sad.','You may not wear a cape, but you are my superhero.','Thank you for laughing with me and staying by me.','Every visit with you becomes a favourite memory.','Your kindness makes my heart feel at home.','Your lap, your stories and your smile are my treasure.','Walking beside you makes me feel brave and safe.','Because of you, I believe I can do it.'];
+const online=()=>location.protocol.startsWith('http')&&!location.host.includes('claudeusercontent');
+const waBtn=()=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(online()?'🎁 A surprise gift for you: '+link():'🎁 '+greet()+', '+s.to+'! '+R[s.r][3]+' From '+s.from+' 💖')}">📲 Send on WhatsApp</a>`;
+const card=()=>{const[n,e,col,quote]=R[s.r];return `<div class="card pop" style="--c:${col}"><div class="flags">${'<i></i>'.repeat(9)}</div><div class="paper"><div class="medal bob">${e}</div><h3>${greet()}</h3><div class="ribbon">Dear ${esc(s.to)}</div><p class="q">${quote}</p><p>${HEART[s.r]}</p><p><b>With all my love,<br>${esc(s.from)} 💖</b></p><div class="st">${s.b?'🎂 🎁 🎈':'🎆 ⭐ 🎉'}</div></div></div>`};
+let fw=0;
+function burstBg(){const x=8+Math.random()*84,y=6+Math.random()*60,h=Math.random()*360;for(let i=0;i<28;i++){const d=document.createElement('i'),a=i/28*6.283,m=60+Math.random()*60;d.style.cssText=`position:fixed;z-index:-1;left:${x}%;top:${y}%;width:7px;height:7px;border-radius:50%;background:hsl(${h},100%,70%);box-shadow:0 0 8px hsl(${h},100%,70%)`;document.body.append(d);d.animate([{},{transform:`translate(${Math.cos(a)*m}px,${Math.sin(a)*m+30}px)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>d.remove()}}
+const deco=()=>`<div class="deco" aria-hidden="true">${['✨','🎈','🌟','🎉','🎊','🎈','✨'].map((e,i)=>`<span class="bob" style="animation-delay:-${i*.4}s">${e}</span>`).join('')}</div>`;
+let opened=false;
+function celebrate(){clearInterval(fw);document.body.classList.add('live');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;burstBg();fw=setInterval(burstBg,650)}
+function reveal(){$('app').innerHTML=deco()+hello()+`<h1 class="wel pop">${s.b?'Happy Birthday!':'Welcome to 2027!'}</h1>`+buddy+`<div class="sign pop">“${s.b?'The world got a little brighter the day you arrived. Keep shining!':'You are a little star with a big sky ahead. Shine your own way, and let your kind heart light up 2027.'}”</div>`;celebrate()}
+function render(){clearInterval(fw);document.body.classList.remove('live');const k=got?['gift','cake','card','wish','end']:['gift','cake','hello','wish','form','share','end'],p=k[step],a=$('app');document.body.classList.toggle('b',!!s.b);$('bk').disabled=!step;$('nx').hidden=p==='end';
+if(p==='gift')a.innerHTML=deco()+`<h1>${s.b?'Birthday':'Magic'} Wish Land</h1><h2>${got?esc(s.from)+' sent you a surprise gift!':'A surprise gift is waiting!'}</h2><button class="big bob" id="box" aria-label="Open the gift">🎁</button><div id="out">${got?'':`<input id="me" maxlength="20" placeholder="What is your first name?" value="${esc(me)}">`}<p id="hint">Tap the gift</p></div>`;
+if(p==='cake')a.innerHTML=`<h2 id="tip">${cut?'Yummy! '+greet()+'!':'Tap the candles to light them'}</h2>${got?'':C.map((c,i)=>`<button data-c="${i}" class="${i===s.c?'on':''}">${c[3]} ${c[0]}</button>`).join('')}<div id="ck">${cake()}</div><button id="cutb" ${lit<7||cut?'disabled':''}>🔪 Cut the cake</button>`;
+if(p==='form')a.innerHTML=`<h2>Make your card</h2><input id="from" maxlength="20" placeholder="Your first name"><input id="to" maxlength="20" placeholder="Their first name">${R.map((r,i)=>`<button data-r="${i}" class="${i===s.r?'on':''}">${r[1]} ${r[0]}</button>`).join('')}<p id="err" aria-live="polite"></p><div id="pv">${card()}</div>`;
+if(p==='card')a.innerHTML=card();
+if(p==='hello'){a.innerHTML=buddy+hello();party()}
+if(p==='wish')a.innerHTML=`<h2>Make a wish</h2><input id="w" maxlength="80" placeholder="My wish is..."><p id="msg" aria-live="polite">Write it, then tap your favourite balloon</p>${['#ff4d6d','#ffd60a','#4cc9f0','#80ed99','#c77dff','#ff9e00'].map((c,i)=>`<button class="bal" style="background:${c}" aria-label="Balloon ${i+1}"></button>`).join('')}`;
+if(p==='share'){a.innerHTML=`<h2>Preview</h2>${card()}<p>👨‍👩‍👧 Ask a parent before you send.</p>${waBtn()}<button id="pic">🖼 Share card picture</button><p id="note"></p><div id="qr"></div>`;
+if(online()){if(window.QRCode){try{new QRCode($('qr'),{text:link(),width:220,height:220,correctLevel:QRCode.CorrectLevel.L});$('note').textContent='Or scan this QR code:'}catch(e){}}}else $('note').textContent='Here WhatsApp sends only the words. Put the website online to send the gift link.'}
+if(p==='end')a.innerHTML=`${buddy}<h2>You are amazing!</h2>${!got&&s.to&&s.from?waBtn():''}${got?'<button data-go="mine">💌 Send my own card</button>':''}<button data-go="other">${s.b?'🎆 Make a New Year card':'🎂 Create a birthday card'}</button><h2>Rate the magic</h2>${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-label="${n} stars">${n<=stars?'⭐':'☆'}</button>`).join('')}<p>${stars?'Thank you! Your rating: '+stars+'/5':''}</p>`;
+if(p==='gift'&&opened)reveal();else if((p==='cake'&&cut)||['hello','card','share','end'].includes(p))celebrate();
+if(p==='form')for(const id of['from','to']){$(id).value=s[id];$(id).oninput=e=>{s[id]=e.target.value;$('pv').innerHTML=card()}}}
+$('app').onclick=e=>{const t=e.target.closest('button,.cn');if(!t)return;const d=t.dataset;
+if(t.id==='box'){if(!got){const v=$('me').value.trim();if(!v){$('hint').textContent='Type your name first 😊';return}if(s.from===me)s.from=v;me=v;try{localStorage.setItem('me',v)}catch(e){}}t.classList.add('shake');t.disabled=true;setTimeout(()=>{if(!t.isConnected)return;party();t.hidden=true;opened=true;reveal()},900)}
+else if(t.id==='pic')pic();
+else if(d.c){s.c=+d.c;lit=0;cut=false;render()}else if(d.r){s.r=+d.r;render()}
+else if(t.matches('.cn')){lit|=1<<[...t.parentNode.querySelectorAll('.cn')].indexOf(t);snd();render()}
+else if(t.id==='cutb'){t.disabled=true;const k=$('knife');k.innerHTML='<path d="M145 0h12l6 100-12 20z" fill="#e9ecef" stroke="#495057"/><rect x="141" y="-38" width="20" height="40" rx="8" fill="#e8367c"/><circle cx="151" cy="-20" r="4" fill="#ffd60a"/>';k.animate([{transform:'translateY(0)'},{transform:'translateY(100px)'}],{duration:900,fill:'forwards'});setTimeout(()=>{if(!k.isConnected)return;cut=true;render();party();setTimeout(party,500)},950)}
+else if(t.matches('.bal')){if(wished)return;if(!$('w').value.trim()){$('msg').textContent='Write your wish first 😊';return}wished=true;t.textContent='✉️';$('msg').textContent='Your wish is going into the envelope...';setTimeout(()=>t.classList.add('fly'),900);setTimeout(()=>{if(!t.isConnected)return;$('msg').innerHTML='<b>✨ Your wish will surely come true! Keep smiling, keep dreaming. The stars are cheering for you. 💖</b>';party();celebrate();t.style.visibility='hidden';$('w').value='';wished=false;const left=[...document.querySelectorAll('.bal')].filter(x=>x.style.visibility!=='hidden').length;$('msg').insertAdjacentHTML('beforeend',left?`<br>🎈 You can make ${left} more wish${left>1?'es':''}!`:'<br>🌟 All your wishes are flying to the stars!')},3900)}
+else if(d.s){stars=+d.s;render()}
+else if(d.go){if(d.go==='other')s.b=s.b?0:1;else{const x=s.from;s.from=s.to;s.to=x}got=false;opened=false;try{history.replaceState(null,'',location.pathname)}catch(e){}lit=0;cut=false;step=d.go==='mine'?4:0;render()}};
+function move(n){step+=n;wished=false;render();scrollTo(0,0);if($('app').querySelector('.card')&&got)party()}
+$('bk').onclick=()=>move(-1);
+$('nx').onclick=()=>{if(!got&&step===4&&!(s.to.trim()&&s.from.trim())){$('err').textContent='Please type both names 😊';$('err').scrollIntoView({block:'center'});return}move(1)};
+if(location.hostname.endsWith('.netlify.app'))document.body.classList.add('nf');
+render();
+</script></body></html>
