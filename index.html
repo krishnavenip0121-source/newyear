@@ -46,7 +46,7 @@ const C=[['Choco','#6f3b1f','#d9a066','🍫'],['Strawberry','#ff5c93','#ffd0df',
 let s={b:0,to:'',from:'',r:4,c:1},step=0,got=false,lit=0,cut=false,wished=false,stars=0,ac;
 const q=new URLSearchParams(location.hash.slice(1));
 if(q.has('f')){got=true;s={b:+q.get('b')?1:0,to:(q.get('t')||'').slice(0,20),from:q.get('f').slice(0,20),r:R[+q.get('r')]?+q.get('r'):4,c:C[+q.get('c')]?+q.get('c'):1}}
-const OWNER='';let me='';try{me=localStorage.getItem('me')||''}catch(e){}if(!got)s.from=me;
+const OWNER='';let me='';if(!got)s.from=me;
 const MS=['Your smile is our favourite firework. 💖','You make the world softer and brighter. 🌈','Someone is very lucky to know you. 🤗','Big dreams look lovely on you. 🌟','Your kindness is real magic. ✨','Today is happier because you are here. 🎈','Keep being wonderfully you. 🦋','There is a hug hidden in this wish. 🧸'];
 const QT=['You are a little star with a big sky ahead. Shine your own way.','Every new day is a blank page. Colour it with kindness.','Small hands can share very big love.','Dream it gently, try it bravely, and smile all the way.','Be the friend who makes someone feel at home.'];
 let mi=0;const nextMsg=()=>{try{mi=(+localStorage.getItem('mi')||0)+1;localStorage.setItem('mi',mi)}catch(e){mi++}};
@@ -71,7 +71,7 @@ art+=[65,115,185,235].map(x=>`<text class="bob" x="${x}" y="190" font-size="28" 
 [...(s.d||'')].forEach((k,i)=>art+=`<text x="${[95,205,130,170,60,240,150,115,185,82,218,150][i]}" y="${[82,82,80,80,137,137,135,137,137,185,185,100][i]}" font-size="24" text-anchor="middle">${['🍒','⭐','🍬'][k]}</text>`);
 const can=[110,150,190].map((x,i)=>`<g class="cn" role="button" tabindex="0" aria-label="Light candle ${i+1}"><rect x="${x-18}" y="20" width="36" height="62" fill="transparent"/><rect x="${x-4}" y="48" width="8" height="32" fill="#fff"/>${lit>>i&1?`<ellipse class="fl" cx="${x}" cy="36" rx="8" ry="13" fill="#ffb703"/>`:''}</g>`).join('');
 return `<svg class="cake ${cut?'cut':''}" viewBox="0 0 300 230"><clipPath id="L"><rect width="150" height="230"/></clipPath><clipPath id="Rr"><rect x="150" width="150" height="230"/></clipPath><g class="half l"><g clip-path="url(#L)">${art}</g></g><g class="half r"><g clip-path="url(#Rr)">${art}</g></g>${cut?'':can}<g id="knife"></g></svg>`}
-const link=()=>location.href.split('#')[0]+'#'+new URLSearchParams({b:s.b,t:s.to,f:s.from,r:s.r,c:s.c,d:s.d||'',p:s.sp||0});
+const link=()=>location.href.split('#')[0]+'#'+new URLSearchParams({b:s.b,t:s.to,f:s.from,r:s.r,c:s.c,d:s.d||'',p:s.sp||0,dr:(s.ops||[]).join('.')});
 const HEART=['No matter how big we grow, you will always be my sparkle.','We may fight sometimes, but I am always on your team.','You are the first hug I think of when I am happy or sad.','You may not wear a cape, but you are my superhero.','Thank you for laughing with me and staying by me.','Every visit with you becomes a favourite memory.','Your kindness makes my heart feel at home.','Your lap, your stories and your smile are my treasure.','Walking beside you makes me feel brave and safe.','Because of you, I believe I can do it.'];
 const online=()=>location.protocol.startsWith('http')&&!location.host.includes('claudeusercontent');
 const waBtn=()=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(online()?'🎁 A surprise gift for you: '+link():'🎁 '+greet()+', '+s.to+'! '+R[s.r][3]+' From '+s.from+' 💖')}">📲 Send on WhatsApp</a>`;
@@ -85,14 +85,14 @@ function celebrate(){clearInterval(fw);document.body.classList.add('live');if(ma
 function reveal(){$('app').innerHTML=deco()+hello()+`<h1 class="wel pop">${s.b?'Happy Birthday!':'Welcome to 2027!'}</h1>`+buddy+`<div class="sign pop">“${s.b?'The world got a little brighter the day you arrived. Keep shining!':QT[mi%QT.length]}”</div>`;celebrate()}
 let fromNY=false;
 function render(){clearInterval(fw);document.body.classList.remove('live');const k=got?['gift','cake','card','wish','end']:['gift','cake','hello','wish','form','share','end'],p=k[step],a=$('app');document.body.classList.toggle('b',!!s.b);$('bk').disabled=!step&&!(fromNY&&s.b);$('nx').hidden=p==='end';
-if(p==='gift')a.innerHTML=deco()+`<h1>${s.b?'Birthday':'Magic'} Wish Land</h1><h2>${got?esc(s.from)+' sent you a surprise gift!':'A surprise gift is waiting!'}</h2><button class="big bob" id="box" aria-label="Open the gift">🎁</button><div id="out">${got?'':`<input id="me" maxlength="20" placeholder="What is your first name?" value="${esc(me)}">`}<p id="hint">Tap the gift</p></div>`;
+if(p==='gift')a.innerHTML=deco()+`<h1>${s.b?'Birthday':'Magic'} Wish Land</h1><h2>${got?esc(s.from)+' sent you a surprise gift!':'A surprise gift is waiting!'}</h2><button class="big bob" id="box" aria-label="Open the gift">🎁</button><div id="out">${got?'':`<input id="me" maxlength="20" placeholder="Enter your name" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(me)}">`}<p id="hint">Tap the gift</p></div>`;
 if(p==='cake')a.innerHTML=`<h2 id="tip">${cut?'Yummy! '+greet()+'!':'Tap the candles to light them'}</h2>${got?'':C.map((c,i)=>`<button data-c="${i}" class="${i===s.c?'on':''}">${c[3]} ${c[0]}</button>`).join('')}<div id="ck">${cake()}</div><button id="cutb" ${lit<7||cut?'disabled':''}>🔪 Cut the cake</button>`;
-if(p==='form')a.innerHTML=`<h2>Make your card</h2><input id="from" maxlength="20" placeholder="Your first name"><input id="to" maxlength="20" placeholder="Their first name">${R.map((r,i)=>`<button data-r="${i}" class="${i===s.r?'on':''}">${r[1]} ${r[0]}</button>`).join('')}<p id="err" aria-live="polite"></p><div id="pv">${card()}</div>`;
+if(p==='form')a.innerHTML=`<h2>Make your card</h2><input id="from" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="Your first name"><input id="to" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="Their first name">${R.map((r,i)=>`<button data-r="${i}" class="${i===s.r?'on':''}">${r[1]} ${r[0]}</button>`).join('')}<p id="err" aria-live="polite"></p><div id="pv">${card()}</div>`;
 if(p==='card')a.innerHTML=card();
 if(p==='hello'){a.innerHTML=buddy+hello();party()}
 if(p==='wish')a.innerHTML=`<h2>Make a wish</h2><input id="w" maxlength="80" placeholder="My wish is..."><p id="msg" aria-live="polite">Write it, then tap your favourite balloon</p>${['#ff4d6d','#ffd60a','#4cc9f0','#80ed99','#c77dff','#ff9e00'].map((c,i)=>`<button class="bal" style="background:${c}" aria-label="Balloon ${i+1}"></button>`).join('')}<div class="wq"><p>“Every beautiful card begins with a little wish and a lot of love.”</p><p>Create something special, make it yours!</p></div>`;
-if(p==='share'){a.innerHTML=`<h2>Preview</h2>${card()}<p>👨‍👩‍👧 Ask a parent before you send.</p>${waBtn()}<button id="pic">🖼 Share card picture</button><p id="note"></p><div id="qr"></div>`;
-if(online()){if(window.QRCode){try{new QRCode($('qr'),{text:link(),width:220,height:220,correctLevel:QRCode.CorrectLevel.L});$('note').textContent='Or scan this QR code:'}catch(e){}}}else $('note').textContent='Here WhatsApp sends only the words. Put the website online to send the gift link.'}
+if(p==='share'){a.innerHTML=`<h2>Preview</h2>${card()}<p>👨‍👩‍👧 Ask a parent before you send.</p><button id="pic">🖼 Share card picture</button><p id="note"></p><div id="qr"></div>`;
+if(online()){if(window.QRCode){try{new QRCode($('qr'),{text:link(),width:220,height:220,correctLevel:QRCode.CorrectLevel.L});$('note').textContent='Or scan this QR code:'}catch(e){}}}}
 if(p==='end')a.innerHTML=`${buddy}<h2>You are amazing!</h2>${!got&&s.to&&s.from?waBtn():''}${got?'<button data-go="mine">💌 Send my own card</button>':''}<button data-go="other">${s.b?'🎆 Make a New Year card':'🎂 Create a birthday card'}</button><h2>Rate the magic</h2>${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-label="${n} stars">${n<=stars?'⭐':'☆'}</button>`).join('')}<p>${stars?'Thank you! Your rating: '+stars+'/5':''}</p>`;
 if(p==='gift'&&opened)reveal();else if((p==='cake'&&cut)||['hello','card','share','end'].includes(p))celebrate();
 if(p==='form')for(const id of['from','to']){$(id).value=s[id];$(id).oninput=e=>{s[id]=e.target.value;$('pv').innerHTML=card()}}}
@@ -104,7 +104,7 @@ else if(t.matches('.cn')){lit|=1<<[...t.parentNode.querySelectorAll('.cn')].inde
 else if(t.id==='cutb'){t.disabled=true;const k=$('knife');k.innerHTML='<path d="M145 0h12l6 100-12 20z" fill="#e9ecef" stroke="#495057"/><rect x="141" y="-38" width="20" height="40" rx="8" fill="#e8367c"/><circle cx="151" cy="-20" r="4" fill="#ffd60a"/>';k.animate([{transform:'translateY(0)'},{transform:'translateY(100px)'}],{duration:900,fill:'forwards'});setTimeout(()=>{if(!k.isConnected)return;cut=true;render();party();setTimeout(party,500)},950)}
 else if(t.matches('.bal')){if(wished)return;if(!$('w').value.trim()){$('msg').textContent='Write your wish first 😊';return}wished=true;t.textContent='✉️';$('msg').textContent='Your wish is going into the envelope...';setTimeout(()=>t.classList.add('fly'),900);setTimeout(()=>{if(!t.isConnected)return;$('msg').innerHTML='<b>✨ Your wish will surely come true! Keep smiling, keep dreaming. The stars are cheering for you. 💖</b>';party();celebrate();t.style.visibility='hidden';$('w').value='';wished=false;const left=[...document.querySelectorAll('.bal')].filter(x=>x.style.visibility!=='hidden').length;$('msg').insertAdjacentHTML('beforeend',left?`<br>🎈 You can make ${left} more wish${left>1?'es':''}!`:'<br>🌟 All your wishes are flying to the stars!')},3900)}
 else if(d.s){stars=+d.s;render()}
-else if(d.go){if(d.go==='other'){s.b=s.b?0:1;fromNY=!!s.b}else{const x=s.from;s.from=s.to;s.to=x}got=false;opened=false;try{history.replaceState(null,'',location.pathname)}catch(e){}lit=0;cut=false;step=d.go==='mine'?4:0;render()}};
+else if(d.go){if(d.go==='other'){s.b=s.b?0:1;fromNY=!!s.b}else{const x=s.from;s.from=s.to;s.to=x}got=false;opened=false;s.ops=[];s.img='';try{history.replaceState(null,'',location.pathname)}catch(e){}lit=0;cut=false;step=d.go==='mine'?4:0;render()}};
 function move(n){step+=n;wished=false;render();scrollTo(0,0);if($('app').querySelector('.card')&&got)party()}
 $('bk').onclick=()=>{if(step||!(fromNY&&s.b))return move(-1);fromNY=false;s.b=0;got=false;opened=false;lit=0;cut=false;step=6;render();scrollTo(0,0)};
 $('nx').onclick=()=>{if(!got&&step===4&&!(s.to.trim()&&s.from.trim())){$('err').textContent='Please type both names 😊';$('err').scrollIntoView({block:'center'});return}move(1)};
@@ -127,7 +127,7 @@ k.onpointerup=k.onpointercancel=()=>{if(!on)return;on=false;s.img=k.toDataURL();
 $('wipe').onclick=()=>{x.clearRect(0,0,500,300);s.img='';$('pv').innerHTML=card()}}
 tick()}
 const r0=render,v0=reveal;render=()=>{r0();extras()};reveal=()=>{v0();extras()};
-const J=['😂 Why did the calendar worry? Its days were numbered!','😂 What do snowmen eat for breakfast? Frosted flakes!','🍀 Lucky message: something you practise will get easier.','⭐ Your ideas are worth sharing.','💪 Challenge: say thank you to someone at home.','💪 Challenge: tell a friend one thing you like about them.'];
+const J=['😂 Why did the banana go to the doctor? It was not peeling well!','🤣 What do you call a sleeping dinosaur? A dino-snore!','😆 Why did the teddy bear skip dessert? It was already stuffed!','🐄 Where do cows go on New Year night? To the moo-vies!','🐘 Why is an elephant never short of bags? It always carries a trunk!','🍕 Want to hear a pizza joke? Never mind, it is too cheesy!','📚 Why was the maths book sad? It had too many problems!','🐟 Which fish shines at night? A starfish!','🕺 Party dare: dance like a penguin for ten seconds!','🦁 Party dare: roar like a lion with a tiny voice!','🤪 Party dare: say "red lorry, yellow lorry" three times, fast!','💖 Secret mission: give someone near you a big smile!'];
 function open2(kind){const o=el(`<div id="ov"><button data-x>✖ Close</button></div>`);document.body.append(o);let dead=false,busy=false,rec;
 o.querySelector('[data-x]').onclick=()=>{dead=true;o.remove()};
 if(kind==='joke'){const t=el('<p>Tap the box!</p>'),b=el('<button class="big">🎁</button>');let n=-1;b.onclick=()=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');n=(n+1+(Math.random()*(J.length-1)|0))%J.length;t.textContent=J[n];snd()};o.append(el('<h2>Surprise Box</h2>'),b,t);return}
@@ -179,6 +179,21 @@ if(k&&!k.dataset.u){k.dataset.u=1;s.hist=s.hist||[];const x=k.getContext('2d'),d
 k.onpointerdown=e=>{s.hist.push(s.img||'');down(e)};
 const w=$('wipe');w.textContent='↩ Erase last step';w.onclick=()=>{if(!s.hist.length)return;const prev=s.hist.pop();s.img=prev;x.clearRect(0,0,500,300);$('pv').innerHTML=card();if(prev){const im=new Image();im.onload=()=>{if(s.img===prev){x.clearRect(0,0,500,300);x.drawImage(im,0,0)}};im.src=prev}}}
 if($('nx').hidden&&!$('fin')){const b=el('<button id="fin">✅ Finish</button>');$('app').append(b);b.onclick=()=>{clearInterval(fw);const o=el('<div id="ov" style="text-align:center"><h1>Thank you! 💖</h1><p>Your magic is complete. Have a happy 2027!</p><p>You can close this page now.</p><button>Go back</button></div>');document.body.append(o);o.querySelector('button').onclick=()=>o.remove();party();window.close()}}};
+const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const pt=(x,y)=>B[Math.max(0,Math.min(62,Math.round(x/8)))]+B[Math.max(0,Math.min(37,Math.round(y/8)))];
+const xy=(o,i)=>[B.indexOf(o[i])*8,B.indexOf(o[i+1])*8];
+function paint(x,ops){x.clearRect(0,0,500,300);for(const o of ops){if(o[0]==='s'){buddyAt(x,+o[1],...xy(o,2));continue}x.strokeStyle='#'+o.slice(1,7);x.lineWidth=7;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...xy(o,7));for(let i=7;i<o.length;i+=2)x.lineTo(...xy(o,i));x.stroke()}}
+function picture(){if(!s.ops.length)return'';const k=document.createElement('canvas');k.width=500;k.height=300;paint(k.getContext('2d'),s.ops);return k.toDataURL()}
+if(got){s.ops=(q.get('dr')||'').slice(0,3000).split('.').filter(o=>/^(p[0-9a-f]{6}([\w-]{2})+|s[0-3][\w-]{2})$/.test(o));s.img=picture()}
+const e2=extras;extras=function(){e2();const k=$('pad');if(!k||k.dataset.v)return;k.dataset.v=1;s.ops=s.ops||[];const x=k.getContext('2d');let cur='';
+const at=e=>{const b=k.getBoundingClientRect();return[(e.clientX-b.left)*500/b.width,(e.clientY-b.top)*300/b.height]};
+const show=()=>{paint(x,cur?[...s.ops,cur]:s.ops)},keep=()=>{s.img=picture();show();$('pv').innerHTML=card()},full=()=>s.ops.join('.').length+cur.length>2400;
+k.onpointerdown=e=>{if(full()){alert('Your drawing is full. Erase a step to add more.');return}if(stamp>=0){s.ops.push('s'+stamp+pt(...at(e)));keep();return}k.setPointerCapture(e.pointerId);cur='p'+$('ink').value.slice(1)+pt(...at(e));show()};
+k.onpointermove=e=>{if(!cur||full())return;const n=pt(...at(e));if(n!==cur.slice(-2)){cur+=n;show()}};
+k.onpointerup=k.onpointercancel=()=>{if(!cur)return;s.ops.push(cur);cur='';keep()};
+$('wipe').onclick=()=>{s.ops.pop();keep()};show()};
+const GC=''; // your GoatCounter code goes between the quotes
+if(GC&&location.protocol==='https:'){window.goatcounter={path:()=>location.pathname};const t=document.createElement('script');t.async=true;t.src='https://gc.zgo.at/count.js';t.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.append(t)}
 if(location.hostname.endsWith('.netlify.app'))document.body.classList.add('nf');
 render();
 </script></body></html>
